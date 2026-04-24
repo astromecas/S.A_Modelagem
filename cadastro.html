@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Cadastro &mdash; Editora Lua &amp; Letras</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav-logo" onclick="location.href='login.html'"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#c4a876" stroke-width="1.8"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg> Editora Lua &amp; Letras</div><div class="nav-links"><a href="catalogo.html">Catalogo</a><a href="dashboard.html">Minha Estante</a><a href="perfil.html">Perfil</a><a href="admin.html">Admin</a></div><button class="nav-cta" onclick="location.href='login.html'">Sair</button></nav>
+<div class="cad-page">
+  <div class="cad-box">
+    <h2>Criar conta</h2>
+    <p class="sub">Preencha os dados para acessar o acervo digital</p>
+    <div class="form2">
+      <div class="fg"><label>Nome</label><input type="text" placeholder="Seu nome"></div>
+      <div class="fg"><label>Sobrenome</label><input type="text" placeholder="Sobrenome"></div>
+    </div>
+    <div class="fg"><label>E-mail</label><input type="email" placeholder="seu@email.com"></div>
+    <div class="form2">
+      <div class="fg"><label>Idade</label><input type="number" placeholder="Ex: 17"></div>
+      <div class="fg"><label>Escola / Faculdade</label><input type="text" placeholder="Nome da instituicao"></div>
+    </div>
+    <div class="fg"><label>Senha</label><input type="password" placeholder="Minimo 8 caracteres"></div>
+    <div class="nota">Estudantes de baixa renda tem acesso gratuito a todo o acervo digital. A verificacao e feita pelo administrador apos o cadastro.</div>
+    <label class="chk"><input type="checkbox"> Sou estudante de baixa renda e aceito enviar documentacao para verificacao</label>
+    <label class="chk"><input type="checkbox"> Li e aceito os termos de uso e a politica de privacidade</label>
+    <button class="btn bv bw mt8" onclick="location.href='dashboard.html'">Criar minha conta</button>
+    <p class="tc mt12 ts">Ja tem conta? <span class="lk" onclick="location.href='login.html'">Fazer login</span></p>
+  </div>
+</div>
+<footer><strong>Editora Lua &amp; Letras</strong> &nbsp;&middot;&nbsp; Prototipo &mdash; SA 3&ordm; Ano 2026</footer>
+<script src="js/nav.js"></script>
+<script src="js/capas.js"></script>
+</body>
+</html>

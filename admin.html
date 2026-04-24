@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Admin &mdash; Editora Lua &amp; Letras</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav-logo" onclick="location.href='login.html'"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#c4a876" stroke-width="1.8"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg> Editora Lua &amp; Letras</div><div class="nav-links"><a href="catalogo.html">Catalogo</a><a href="dashboard.html">Minha Estante</a><a href="perfil.html">Perfil</a><a href="admin.html" class="on">Admin</a></div><button class="nav-cta" onclick="location.href='login.html'">Sair</button></nav><div class="hero">
+  <div class="hero-bg-word">ADMIN</div>
+  <div class="hero-lua-faixa"><div class="lua-glyph">&#9789;</div><div class="star-glyph">&#10022;</div><div class="star-glyph">&#10022;</div><div class="lua-glyph" style="font-size:20px">&#10024;</div></div>
+  <div class="hero-inner">
+    <div class="hero-txt"><div class="hero-titulo"><small>Gerenciamento</small>Painel<br><em>Admin</em></div><div class="hero-sub">Controle de usuarios, livros e pagamentos</div></div>
+    <div class="hero-visual"><div style="display:flex;align-items:center;justify-content:center;height:100%;color:rgba(196,168,118,.14);font-size:120px;font-family:serif">&#9789;</div></div>
+  </div>
+</div>
+<div class="main">
+  <div class="adm-stats mb24">
+    <div class="adm-stat"><div class="n">342</div><div class="l">Usuarios cadastrados</div></div>
+    <div class="adm-stat"><div class="n">87</div><div class="l">Livros no catalogo</div></div>
+    <div class="adm-stat"><div class="n">R$ 1.240</div><div class="l">Receita este mes</div></div>
+  </div>
+  <div class="tabs">
+    <button class="tab-b on">Usuarios</button>
+    <button class="tab-b">Livros</button>
+    <button class="tab-b">Pagamentos</button>
+  </div>
+  <table class="tabela">
+    <thead><tr><th>Nome</th><th>Escola</th><th>Idade</th><th>Baixa renda</th><th>Downloads</th><th>Status</th><th>Acao</th></tr></thead>
+    <tbody>
+      <tr><td>Nalim Silva</td><td>EE Prof. Joao da Silva</td><td>17</td><td>Verificada</td><td>5/10</td><td><span class="bdg bok">Ativo</span></td><td><button class="btn bo bsm">Ver</button></td></tr>
+      <tr><td>Lucas Mendes</td><td>ETEC Central</td><td>18</td><td>Pendente</td><td>2/10</td><td><span class="bdg bpend">Pendente</span></td><td><button class="btn bo bsm">Verificar</button></td></tr>
+      <tr><td>Maria Costa</td><td>Colegio Sao Paulo</td><td>20</td><td>Nao</td><td>8/10</td><td><span class="bdg bok">Ativo</span></td><td><button class="btn bo bsm">Ver</button></td></tr>
+      <tr><td>Pedro Alves</td><td>EE Maria Rosa</td><td>16</td><td>Verificada</td><td>0/10</td><td><span class="bdg boff">Inativo</span></td><td><button class="btn bo bsm">Reativar</button></td></tr>
+      <tr><td>Ana Ferreira</td><td>EMEF Dom Pedro</td><td>17</td><td>Pendente</td><td>1/10</td><td><span class="bdg bpend">Pendente</span></td><td><button class="btn bo bsm">Verificar</button></td></tr>
+      <tr><td>Carlos Souza</td><td>Colegio Estadual</td><td>19</td><td>Verificada</td><td>7/10</td><td><span class="bdg bok">Ativo</span></td><td><button class="btn bo bsm">Ver</button></td></tr>
+    </tbody>
+  </table>
+</div>
+<footer><strong>Editora Lua &amp; Letras</strong> &nbsp;&middot;&nbsp; Prototipo &mdash; SA 3&ordm; Ano 2026</footer>
+<script src="js/nav.js"></script>
+<script src="js/capas.js"></script>
+</body>
+</html>

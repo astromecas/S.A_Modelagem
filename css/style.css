@@ -1,0 +1,530 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700;1,9..144,900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --areia:   #edead8;
+  --areia2:  #e2dece;
+  --areia3:  #cac5b0;
+  --verde:   #3c5820;
+  --verde2:  #4d7028;
+  --verde3:  #283c14;
+  --terra:   #c4a876;
+  --terra2:  #a88c5c;
+  --marrom:  #1a1006;
+  --cinza:   #7a705c;
+  --off:     #f8f5ec;
+}
+
+body { font-family: 'DM Sans', sans-serif; background: var(--areia); color: var(--marrom); overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+button { cursor: pointer; font-family: 'DM Sans', sans-serif; }
+
+/* =====================================================
+   NAVBAR
+   ===================================================== */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 300;
+  height: 54px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 44px;
+  background: var(--verde3);
+  border-bottom: 1px solid rgba(196,168,118,.15);
+}
+.nav-logo {
+  font-family: 'Fraunces', serif;
+  font-weight: 700; font-size: 15px;
+  color: var(--areia);
+  display: flex; align-items: center; gap: 8px;
+  cursor: pointer; letter-spacing: -.01em;
+}
+.nav-links { display: flex; gap: 2px; }
+.nav-links a {
+  font-size: 12px; color: rgba(237,234,216,.6);
+  padding: 6px 12px; border-radius: 3px;
+  transition: all .15s; letter-spacing: .01em;
+}
+.nav-links a:hover, .nav-links a.on { color: var(--areia); background: rgba(255,255,255,.1); }
+.nav-cta {
+  background: var(--terra); color: var(--marrom);
+  font-size: 12px; font-weight: 600;
+  padding: 7px 18px; border: none; border-radius: 3px;
+  transition: opacity .15s;
+}
+.nav-cta:hover { opacity: .85; }
+
+/* =====================================================
+   FORMULÁRIOS BASE
+   ===================================================== */
+.fg { margin-bottom: 14px; }
+.fg label {
+  display: block; font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .1em;
+  color: var(--verde); margin-bottom: 5px;
+}
+.fg input, .fg select {
+  width: 100%; padding: 10px 13px;
+  border: 1px solid var(--areia3);
+  border-radius: 4px; font-size: 13px;
+  color: var(--marrom); background: var(--off);
+  outline: none; transition: border-color .15s;
+  font-family: 'DM Sans', sans-serif;
+}
+.fg input:focus, .fg select:focus { border-color: var(--verde2); }
+.form2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* BOTÕES */
+.btn { display: inline-block; padding: 10px 20px; font-size: 12px; font-weight: 600; border-radius: 4px; border: none; cursor: pointer; transition: all .15s; font-family: 'DM Sans', sans-serif; letter-spacing: .02em; }
+.bv { background: var(--verde); color: var(--areia); }
+.bv:hover { background: var(--verde2); }
+.bt { background: var(--terra); color: var(--marrom); }
+.bt:hover { opacity: .85; }
+.bo { background: transparent; border: 1px solid var(--areia3); color: var(--cinza); }
+.bo:hover { border-color: var(--verde2); color: var(--verde); }
+.bsm { padding: 6px 12px; font-size: 11px; }
+.bw { width: 100%; }
+
+.divisor { text-align: center; font-size: 11px; color: var(--cinza); margin: 16px 0; position: relative; }
+.divisor::before, .divisor::after { content: ''; position: absolute; top: 50%; width: 35%; height: 1px; background: var(--areia3); }
+.divisor::before { left: 0; } .divisor::after { right: 0; }
+.lk { color: var(--verde2); font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.nota { background: #fdf5e0; border-left: 3px solid var(--terra); padding: 10px 13px; font-size: 12px; color: var(--cinza); font-style: italic; margin-bottom: 14px; border-radius: 0 4px 4px 0; }
+.chk { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--cinza); margin-bottom: 10px; line-height: 1.5; }
+.chk input { width: auto; accent-color: var(--verde); flex-shrink: 0; margin-top: 3px; }
+
+/* =====================================================
+   LOGIN — assimétrico, tipografia pesada
+   ===================================================== */
+.login-page { min-height: 100vh; display: grid; grid-template-columns: 1fr 420px; padding-top: 54px; }
+
+.login-esq {
+  background: var(--verde3);
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+  justify-content: flex-end;
+  padding: 60px 64px;
+}
+
+/* LUA ENORME — decorativa no canto */
+.deco-lua {
+  position: absolute; top: -40px; right: -60px;
+  width: 420px; height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 40%, rgba(196,168,118,.1) 0%, transparent 60%);
+  border: 1px solid rgba(196,168,118,.08);
+  pointer-events: none;
+}
+.deco-lua::after {
+  content: '';
+  position: absolute; top: 40px; left: 40px; right: 40px; bottom: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(196,168,118,.06);
+}
+
+/* texto fantasma enorme */
+.deco-palavra {
+  position: absolute; top: 0; left: -10px;
+  font-family: 'Fraunces', serif; font-weight: 900;
+  font-size: 260px; line-height: .85;
+  color: rgba(62,92,34,.12);
+  letter-spacing: -12px;
+  user-select: none; pointer-events: none;
+  white-space: nowrap;
+}
+
+/* estrelinhas decorativas — exatamente como no Canva deles */
+.deco-stars {
+  position: absolute; top: 60px; right: 80px;
+  color: rgba(196,168,118,.3); font-size: 18px;
+  user-select: none; pointer-events: none;
+  display: flex; flex-direction: column; gap: 24px; align-items: center;
+}
+
+.login-marca {
+  position: relative; z-index: 2;
+  font-family: 'Fraunces', serif; font-weight: 900;
+  font-size: 64px; color: var(--areia);
+  line-height: .88; margin-bottom: 16px;
+  letter-spacing: -2px;
+}
+.login-marca em { font-style: italic; color: var(--terra); display: block; }
+
+.login-slogan {
+  position: relative; z-index: 2;
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 13px; color: rgba(237,234,216,.38);
+  margin-bottom: 52px;
+}
+
+.login-itens { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 16px; }
+.login-item { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; color: rgba(237,234,216,.62); line-height: 1.5; }
+.item-dot { width: 5px; height: 5px; background: var(--terra); border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+
+.login-dir {
+  background: var(--areia);
+  border-left: 1px solid rgba(0,0,0,.06);
+  display: flex; align-items: center; justify-content: center;
+  padding: 60px 48px;
+}
+.login-form { width: 100%; }
+.login-form h2 { font-family: 'Fraunces', serif; font-size: 30px; font-weight: 700; color: var(--marrom); line-height: 1.05; margin-bottom: 4px; }
+.login-form .sub { font-family: 'Fraunces', serif; font-style: italic; font-size: 13px; color: var(--cinza); margin-bottom: 32px; }
+
+/* =====================================================
+   CADASTRO
+   ===================================================== */
+.cad-page { min-height: 100vh; background: var(--areia2); display: flex; align-items: flex-start; justify-content: center; padding: 88px 16px 48px; }
+.cad-box { background: var(--off); border: 1px solid var(--areia3); border-radius: 6px; padding: 42px; width: 100%; max-width: 500px; }
+.cad-box h2 { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 700; color: var(--marrom); margin-bottom: 4px; }
+.cad-box .sub { font-family: 'Fraunces', serif; font-style: italic; font-size: 13px; color: var(--cinza); margin-bottom: 26px; }
+
+/* =====================================================
+   HERO — usado em todas as páginas internas
+   Assimétrico: texto à esq, elemento visual à dir
+   ===================================================== */
+.hero {
+  background: var(--verde3);
+  position: relative; overflow: hidden;
+  padding: 56px 0 0;   /* compensa nav */
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  align-items: end;
+  min-height: 240px;
+}
+
+.hero-txt { padding: 48px 56px 40px; position: relative; z-index: 2; }
+
+.hero-titulo {
+  font-family: 'Fraunces', serif; font-weight: 900;
+  font-size: 72px; color: var(--areia);
+  line-height: .88; letter-spacing: -3px;
+  margin-bottom: 12px;
+}
+.hero-titulo em { font-style: italic; color: var(--terra); }
+.hero-titulo small {
+  display: block; font-size: 16px; font-weight: 300;
+  letter-spacing: 0; line-height: 1;
+  color: rgba(237,234,216,.55);
+  font-family: 'DM Sans', sans-serif;
+  font-style: normal;
+  margin-bottom: 4px;
+}
+
+.hero-sub {
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 14px; color: rgba(237,234,216,.42);
+}
+
+/* Coluna visual do hero — ilustração CSS de livros */
+.hero-visual {
+  position: relative; z-index: 2;
+  padding: 0 0 0 16px;
+  display: flex; align-items: flex-end; justify-content: center;
+  height: 100%;
+}
+
+/* pilha de livros CSS — exatamente o espírito do Canva */
+.livro-pilha {
+  display: flex; align-items: flex-end; gap: 4px;
+  padding-bottom: 0;
+}
+
+.lp {
+  width: 36px; border-radius: 2px 3px 3px 2px;
+  position: relative;
+  box-shadow: -2px 2px 8px rgba(0,0,0,.3), inset -3px 0 6px rgba(0,0,0,.15);
+}
+.lp::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: rgba(0,0,0,.18); border-radius: 2px 0 0 2px; }
+
+.lp-a { height: 160px; background: linear-gradient(170deg,#3c5820,#283c14); }
+.lp-b { height: 130px; background: linear-gradient(170deg,#4a2e10,#2e1a08); }
+.lp-c { height: 185px; background: linear-gradient(170deg,#1e3838,#0e2020); }
+.lp-d { height: 110px; background: linear-gradient(170deg,#5a3010,#3a1a08); }
+.lp-e { height: 150px; background: linear-gradient(170deg,#3a3a10,#222210); }
+
+/* texto da lombada dos livros */
+.lp-txt {
+  position: absolute; bottom: 12px; left: 50%;
+  transform: translateX(-50%) rotate(-90deg);
+  white-space: nowrap; font-size: 7px;
+  font-family: 'Fraunces', serif; font-style: italic;
+  color: rgba(255,255,255,.4);
+  letter-spacing: .04em;
+}
+
+/* faixa de lua crescente no hero */
+.hero-lua-faixa {
+  position: absolute;
+  right: 40px; top: 24px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  z-index: 1;
+}
+.lua-glyph {
+  font-size: 28px; color: rgba(196,168,118,.22);
+  font-family: serif; line-height: 1;
+  user-select: none;
+}
+.star-glyph {
+  font-size: 10px; color: rgba(196,168,118,.2);
+  user-select: none;
+}
+
+/* palavra fantasma no hero */
+.hero-bg-word {
+  position: absolute; bottom: -20px; right: -10px;
+  font-family: 'Fraunces', serif; font-weight: 900;
+  font-size: 220px; line-height: 1;
+  color: rgba(62,92,34,.1);
+  letter-spacing: -8px;
+  user-select: none; pointer-events: none;
+  white-space: nowrap;
+}
+
+/* =====================================================
+   SUBNAV — abaixo do hero nas páginas internas
+   ===================================================== */
+.subnav {
+  display: flex; align-items: center;
+  padding: 0 56px;
+  background: var(--areia2);
+  border-bottom: 1px solid var(--areia3);
+  gap: 0;
+  position: sticky; top: 54px; z-index: 100;
+}
+.sn-a {
+  font-family: 'Fraunces', serif; font-size: 14px;
+  color: var(--cinza); padding: 16px 20px;
+  border-bottom: 2px solid transparent;
+  border-top: none; border-left: none; border-right: none;
+  background: none; cursor: pointer;
+  transition: all .15s; white-space: nowrap;
+}
+.sn-a:hover, .sn-a.on { color: var(--verde); border-bottom-color: var(--verde); }
+
+/* =====================================================
+   STATS — faixa horizontal abaixo da subnav
+   ===================================================== */
+.stats-faixa {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  background: var(--off);
+  border-bottom: 1px solid var(--areia3);
+}
+.sf-c {
+  padding: 22px 40px;
+  border-right: 1px solid var(--areia3);
+  position: relative;
+}
+.sf-c:last-child { border-right: none; }
+.sf-n {
+  font-family: 'Fraunces', serif; font-weight: 900;
+  font-size: 48px; color: var(--verde);
+  line-height: 1;
+}
+.sf-l {
+  font-size: 10px; color: var(--cinza);
+  text-transform: uppercase; letter-spacing: .1em;
+  margin-top: 4px;
+}
+
+/* =====================================================
+   MAIN CONTENT
+   ===================================================== */
+.main { padding: 44px 56px; background: var(--areia); }
+
+/* título de seção — linha + texto pequeno uppercase */
+.s-label {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 28px;
+}
+.s-label::before {
+  content: ''; width: 28px; height: 1px;
+  background: var(--terra);
+  flex-shrink: 0;
+}
+.s-label span {
+  font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .14em;
+  color: var(--terra2);
+}
+
+/* =====================================================
+   GRID DE LIVROS — cards grandes, efeito físico
+   ===================================================== */
+.livros {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 24px; margin-bottom: 52px;
+}
+
+.lv { cursor: pointer; transition: transform .2s; }
+.lv:hover { transform: translateY(-4px); }
+
+.lv-capa {
+  height: 240px; border-radius: 3px 6px 6px 3px;
+  position: relative; margin-bottom: 14px;
+  display: flex; align-items: flex-end; padding: 14px 14px 14px 20px;
+  box-shadow: -5px 5px 16px rgba(0,0,0,.3), inset -4px 0 10px rgba(0,0,0,.18);
+}
+.lv-capa::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 16px; background: rgba(0,0,0,.22);
+  border-radius: 3px 0 0 3px;
+}
+/* linha horizontal decorativa na capa */
+.lv-capa::after {
+  content: ''; position: absolute;
+  bottom: 48px; left: 16px; right: 14px;
+  height: 1px; background: rgba(255,255,255,.08);
+}
+
+.c1 { background: linear-gradient(160deg,#3c5820 0%,#283c14 100%); }
+.c2 { background: linear-gradient(160deg,#4a2c10 0%,#2e1808 100%); }
+.c3 { background: linear-gradient(160deg,#1c3838 0%,#0c2020 100%); }
+.c4 { background: linear-gradient(160deg,#663010 0%,#3c1808 100%); }
+.c5 { background: linear-gradient(160deg,#484818 0%,#2c2c10 100%); }
+.c6 { background: linear-gradient(160deg,#1c2e60 0%,#0e1838 100%); }
+
+.lv-tag {
+  position: absolute; top: 10px; right: 10px;
+  background: var(--terra); color: var(--marrom);
+  font-size: 9px; font-weight: 700;
+  letter-spacing: .06em; text-transform: uppercase;
+  padding: 2px 7px; border-radius: 2px;
+}
+
+.lv-nome-capa {
+  font-family: 'Fraunces', serif; font-style: italic;
+  font-size: 11px; color: rgba(255,255,255,.75);
+  line-height: 1.3; text-shadow: 0 1px 4px rgba(0,0,0,.4);
+  position: relative; z-index: 1;
+}
+
+.lv-titulo { font-family: 'Fraunces', serif; font-size: 14px; font-weight: 700; color: var(--marrom); margin-bottom: 2px; line-height: 1.2; }
+.lv-autor { font-size: 12px; color: var(--cinza); margin-bottom: 10px; }
+.lv-btns { display: flex; gap: 6px; }
+.stars { color: #b89a40; font-size: 12px; letter-spacing: 1px; margin-bottom: 8px; }
+
+.prog { background: var(--areia2); height: 3px; border-radius: 2px; margin: 4px 0 2px; }
+.prog-f { background: var(--verde2); height: 3px; border-radius: 2px; }
+.prog-t { font-size: 10px; color: var(--cinza); }
+
+/* =====================================================
+   CATÁLOGO — hero diferente + filtros inline
+   ===================================================== */
+.cat-filtros {
+  padding: 0 56px;
+  display: flex; align-items: center; gap: 8px;
+  flex-wrap: wrap;
+  background: var(--areia2);
+  border-bottom: 1px solid var(--areia3);
+  min-height: 56px;
+}
+.chip {
+  padding: 5px 15px; border: 1px solid var(--areia3);
+  border-radius: 20px; background: transparent;
+  color: var(--cinza); font-size: 12px;
+  font-family: 'DM Sans', sans-serif; cursor: pointer;
+  transition: all .15s;
+}
+.chip:hover, .chip.on { background: var(--verde); color: var(--areia); border-color: var(--verde); }
+.busca-w {
+  margin-left: auto; display: flex; align-items: center; gap: 8px;
+  background: var(--off); border: 1px solid var(--areia3);
+  border-radius: 4px; padding: 7px 12px; min-width: 220px;
+}
+.busca-w input { border: none; background: none; font-size: 12px; color: var(--marrom); outline: none; width: 100%; font-family: 'DM Sans', sans-serif; }
+
+/* =====================================================
+   LEITOR
+   ===================================================== */
+.leitor-page { background: #100c06; min-height: 100vh; display: flex; flex-direction: column; padding-top: 54px; }
+.leitor-bar { background: rgba(0,0,0,.35); padding: 10px 28px; display: flex; align-items: center; justify-content: space-between; }
+.leitor-bar .tit { font-family: 'Fraunces', serif; font-style: italic; font-size: 13px; color: rgba(237,234,216,.5); }
+.l-ctrls { display: flex; gap: 6px; }
+.blr { background: rgba(255,255,255,.1); border: none; color: rgba(237,234,216,.8); padding: 5px 13px; border-radius: 3px; font-size: 12px; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.blr:hover { background: rgba(255,255,255,.18); }
+.leitor-pag-wrap { flex: 1; display: flex; justify-content: center; padding: 48px 16px; overflow-y: auto; }
+.pag-livro { background: #f9f6ee; width: 100%; max-width: 600px; padding: 64px 72px; box-shadow: 0 24px 64px rgba(0,0,0,.6); }
+.pag-livro h2 { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 700; color: var(--verde); text-align: center; margin-bottom: 28px; }
+.pag-livro p { font-family: 'Fraunces', serif; font-size: 14px; line-height: 2.1; color: #1a1006; margin-bottom: 16px; }
+.pag-num { text-align: center; font-size: 11px; color: var(--cinza); letter-spacing: .1em; text-transform: uppercase; margin-top: 44px; font-family: 'DM Sans', sans-serif; }
+
+/* =====================================================
+   PERFIL — layout assimétrico com destaque
+   ===================================================== */
+.perf-hero-wrap {
+  padding-top: 54px;
+  background: var(--verde3);
+}
+.perf-hero {
+  display: grid; grid-template-columns: auto 1fr;
+  align-items: center; gap: 36px;
+  padding: 52px 56px 44px;
+  position: relative; overflow: hidden;
+}
+.perf-hero-bg { position: absolute; right: -20px; bottom: -40px; font-size: 240px; color: rgba(196,168,118,.05); font-family: serif; line-height: 1; user-select: none; }
+.perf-av { width: 80px; height: 80px; background: rgba(255,255,255,.1); border: 2px solid var(--terra); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-size: 28px; font-weight: 700; color: var(--areia); flex-shrink: 0; position: relative; z-index: 1; }
+.perf-info { position: relative; z-index: 1; }
+.perf-info h2 { font-family: 'Fraunces', serif; font-size: 48px; font-weight: 900; color: var(--areia); line-height: .9; letter-spacing: -2px; }
+.perf-info h2 em { font-style: italic; color: var(--terra); }
+.perf-info p { font-family: 'Fraunces', serif; font-style: italic; font-size: 13px; color: rgba(237,234,216,.45); margin-top: 6px; }
+.tag-renda { display: inline-block; background: var(--terra); color: var(--marrom); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 3px 9px; border-radius: 2px; margin-top: 10px; }
+
+.perf-body { padding: 36px 56px; }
+.perf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+
+.card { background: var(--off); border: 1px solid var(--areia3); border-radius: 5px; padding: 20px 22px; }
+.card h3 { font-family: 'Fraunces', serif; font-size: 12px; font-weight: 700; color: var(--verde); text-transform: uppercase; letter-spacing: .08em; padding-bottom: 10px; border-bottom: 1px solid var(--areia2); margin-bottom: 12px; }
+.dado-r { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--areia2); font-size: 12px; }
+.dado-r:last-child { border-bottom: none; }
+.dado-r .k { color: var(--cinza); }
+.dado-r .v { font-weight: 600; color: var(--marrom); }
+
+.av-blk { background: var(--areia2); border-radius: 4px; padding: 12px 14px; margin-bottom: 8px; }
+.av-blk .at { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.av-blk .an { font-weight: 600; font-size: 12px; color: var(--marrom); font-family: 'Fraunces', serif; }
+.av-blk .ax { font-size: 12px; color: var(--cinza); font-style: italic; font-family: 'Fraunces', serif; }
+
+/* =====================================================
+   ADMIN
+   ===================================================== */
+.adm-stats {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  border: 1px solid var(--areia3); border-radius: 5px;
+  overflow: hidden; margin-bottom: 28px; background: var(--off);
+}
+.adm-stat { padding: 22px 28px; border-right: 1px solid var(--areia3); }
+.adm-stat:last-child { border-right: none; }
+.adm-stat .n { font-family: 'Fraunces', serif; font-size: 38px; font-weight: 900; color: var(--verde); line-height: 1; }
+.adm-stat .l { font-size: 10px; color: var(--cinza); text-transform: uppercase; letter-spacing: .07em; margin-top: 4px; }
+
+.tabs { display: flex; border-bottom: 1px solid var(--areia3); margin-bottom: 22px; }
+.tab-b { padding: 10px 20px; font-size: 13px; font-weight: 600; color: var(--cinza); background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; font-family: 'Fraunces', serif; transition: all .15s; }
+.tab-b.on { color: var(--verde); border-bottom-color: var(--verde); }
+
+.tabela { width: 100%; border-collapse: collapse; background: var(--off); border: 1px solid var(--areia3); border-radius: 5px; overflow: hidden; font-size: 13px; }
+.tabela th { background: var(--areia2); color: var(--verde); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--areia3); }
+.tabela td { padding: 11px 14px; border-bottom: 1px solid var(--areia2); color: var(--cinza); vertical-align: middle; }
+.tabela tr:last-child td { border-bottom: none; }
+.tabela tr:hover td { background: #f2efe4; }
+
+.bdg { display: inline-block; padding: 2px 8px; border-radius: 2px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.bok { background: #d4e8c4; color: #2a5c18; }
+.bpend { background: #f4ecc0; color: #7a5800; }
+.boff { background: #f4d4d4; color: #8a1818; }
+
+/* =====================================================
+   RODAPÉ
+   ===================================================== */
+footer { background: var(--terra); color: var(--marrom); text-align: center; padding: 15px; font-size: 12px; font-family: 'Fraunces', serif; }
+footer strong { font-weight: 700; }
+
+/* utilitários */
+.mt8 { margin-top: 8px; } .mt12 { margin-top: 12px; } .mt16 { margin-top: 16px; }
+.mb16 { margin-bottom: 16px; } .mb24 { margin-bottom: 24px; } .mb32 { margin-bottom: 32px; }
+.tc { text-align: center; } .ts { font-size: 12px; color: var(--cinza); }

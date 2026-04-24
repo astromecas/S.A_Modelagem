@@ -1,0 +1,2 @@
+document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){c.closest('.cat-filtros').querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});c.classList.add('on')})});
+document.querySelectorAll('.tab-b').forEach(function(t){t.addEventListener('click',function(){t.closest('.tabs').querySelectorAll('.tab-b').forEach(function(x){x.classList.remove('on')});t.classList.add('on')})});
